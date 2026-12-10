@@ -27,6 +27,8 @@
     "Songti SC", serif;
 
   --wrap: 47rem;
+  --sidebar: 19rem;
+  --gap: clamp(2rem, 4vw, 3.5rem);
   --radius: 0.75rem;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
@@ -106,7 +108,7 @@ a:hover {
 
 .wrap {
   width: 100%;
-  max-width: calc(var(--wrap) + 3rem);
+  max-width: calc(var(--sidebar) + var(--gap) + var(--wrap) + 3rem);
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
@@ -223,10 +225,32 @@ a:hover {
   transform: rotate(-15deg);
 }
 
-/* Hero ------------------------------------------------------------------ */
+/* Layout: sticky profile sidebar + content column ---------------------- */
 
-.hero {
-  padding-block: 5.5rem 1rem;
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 4.75rem;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding-block: 5rem 2rem;
+  scrollbar-width: thin;
+}
+
+.content {
+  min-width: 0;
+  padding-block: 5rem 0;
+}
+
+.content > .section:first-of-type {
+  margin-top: 0;
 }
 
 .eyebrow {
@@ -239,57 +263,78 @@ a:hover {
   text-transform: uppercase;
 }
 
-.hero h1 {
+.sidebar h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-size: clamp(2rem, 3.5vw, 2.45rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
 }
 
 .tagline {
-  margin: 1rem 0 0;
+  margin: 0.85rem 0 0;
   color: var(--ink-muted);
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   font-style: italic;
 }
 
-.hero-meta {
-  margin: 1.5rem 0 0;
+.sidebar-meta {
+  margin: 1.35rem 0 0;
   color: var(--ink-muted);
-  font-size: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
-.hero-meta .dot {
-  padding-inline: 0.15rem;
-  color: var(--ink-faint);
+.sidebar-meta a {
+  white-space: nowrap;
 }
 
-.hero-links {
+.sidebar-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: 1.75rem 0 0;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.hero-links a {
+.sidebar-links a {
   display: inline-block;
-  padding: 0.4rem 0.85rem;
+  padding: 0.38rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
-.hero-links a:hover {
+.sidebar-links a:hover {
   color: var(--accent);
   border-color: var(--accent);
   text-decoration: none;
+}
+
+.sidebar-section {
+  margin-top: 2.75rem;
+}
+
+.sidebar-section .section-title {
+  margin-bottom: 0.8rem;
+}
+
+.sidebar .markdown {
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.sidebar .markdown p {
+  margin-bottom: 1rem;
+}
+
+.sidebar .markdown p:last-child {
+  margin-bottom: 0;
 }
 
 /* Sections -------------------------------------------------------------- */
@@ -484,13 +529,55 @@ a:hover {
 
 /* Responsive ------------------------------------------------------------ */
 
+@media (max-width: 60rem) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-block: 3.25rem 0;
+  }
+
+  .content {
+    padding-block: 0;
+  }
+
+  .content > .section:first-of-type {
+    margin-top: 3.25rem;
+  }
+
+  .sidebar h1 {
+    font-size: clamp(2.4rem, 7vw, 3rem);
+  }
+
+  .sidebar-section {
+    margin-top: 2.5rem;
+  }
+}
+
 @media (max-width: 40rem) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
   body {
     font-size: 1rem;
   }
 
-  .hero {
-    padding-block: 3.5rem 0.5rem;
+  .sidebar {
+    padding-block: 2.75rem 0;
+  }
+
+  .content > .section:first-of-type {
+    margin-top: 2.75rem;
   }
 
   .site-nav {

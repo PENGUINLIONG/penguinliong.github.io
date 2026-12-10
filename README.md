@@ -9,7 +9,7 @@ is fetched and rendered in the browser by a vendored [marked](https://github.com
 ## Structure
 
 ```
-index.html              page shell, hero and section containers
+index.html              page shell, profile sidebar and section containers
 content/
   about.md              About section
   projects.md           Projects section
