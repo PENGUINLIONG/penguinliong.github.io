@@ -52,15 +52,6 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* Email links (assembled at runtime to keep scrapers slightly busy) ---- */
-
-  document.querySelectorAll('.js-email').forEach(function (link) {
-    var user = link.dataset.user;
-    var domain = link.dataset.domain;
-    if (!user || !domain) return;
-    link.href = 'mailto:' + user + '@' + domain;
-  });
-
   /* Markdown rendering --------------------------------------------------- */
 
   /**
