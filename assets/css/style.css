@@ -8,16 +8,17 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #fbfbfc;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #f4f5f8;
-  --ink: #16181d;
-  --ink-muted: #5c6472;
-  --ink-faint: #6a7280;
-  --line: #e3e6ec;
-  --accent: #2b67dd;
-  --accent-soft: #eaf1fe;
-  --selection: #cfe0fd;
+  --surface-soft: #f6f6f6;
+  --ink: #000000;
+  --ink-muted: #595959;
+  --ink-faint: #6b6b6b;
+  --line: #e0e0e0;
+  --brand: #cc0066;
+  --accent: #0563c1;
+  --accent-soft: #e8f1fb;
+  --selection: #f7d6e5;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
@@ -35,30 +36,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d0f13;
-    --surface: #14171d;
-    --surface-soft: #191d25;
-    --ink: #e8eaef;
-    --ink-muted: #a0a8b6;
-    --ink-faint: #818997;
-    --line: #262b35;
-    --accent: #7aa2f7;
-    --accent-soft: #182338;
-    --selection: #2a3f66;
+    --bg: #111114;
+    --surface: #17171b;
+    --surface-soft: #1d1d22;
+    --ink: #f2f2f2;
+    --ink-muted: #b3b3b3;
+    --ink-faint: #9a9a9a;
+    --line: #2c2c33;
+    --brand: #ff6aa8;
+    --accent: #5aa4f5;
+    --accent-soft: #1a2a3d;
+    --selection: #4a1f33;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d0f13;
-  --surface: #14171d;
-  --surface-soft: #191d25;
-  --ink: #e8eaef;
-  --ink-muted: #a0a8b6;
-  --ink-faint: #818997;
-  --line: #262b35;
-  --accent: #7aa2f7;
-  --accent-soft: #182338;
-  --selection: #2a3f66;
+  --bg: #111114;
+  --surface: #17171b;
+  --surface-soft: #1d1d22;
+  --ink: #f2f2f2;
+  --ink-muted: #b3b3b3;
+  --ink-faint: #9a9a9a;
+  --line: #2c2c33;
+  --brand: #ff6aa8;
+  --accent: #5aa4f5;
+  --accent-soft: #1a2a3d;
+  --selection: #4a1f33;
 }
 
 /* Base ------------------------------------------------------------------ */
@@ -162,7 +165,7 @@ a:hover {
 
 .brand:hover {
   text-decoration: none;
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .site-nav {
@@ -192,7 +195,7 @@ a:hover {
   left: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--brand);
 }
 
 .nav-external {
@@ -220,8 +223,8 @@ a:hover {
 }
 
 .theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--brand);
+  border-color: var(--brand);
   transform: rotate(-15deg);
 }
 
@@ -255,7 +258,7 @@ a:hover {
 
 .eyebrow {
   margin: 0 0 1rem;
-  color: var(--accent);
+  color: var(--brand);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -265,6 +268,7 @@ a:hover {
 
 .sidebar h1 {
   margin: 0;
+  color: var(--brand);
   font-size: clamp(2rem, 3.5vw, 2.45rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -305,7 +309,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--ink-muted);
+  color: var(--accent);
   font-size: 0.86rem;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
@@ -314,6 +318,7 @@ a:hover {
   color: var(--accent);
   border-color: var(--accent);
   text-decoration: none;
+  background: var(--accent-soft);
 }
 
 .sidebar-section {
@@ -344,23 +349,12 @@ a:hover {
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 0 0.5rem;
-  color: var(--ink-faint);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.section-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+  margin: 0 0 0.9rem;
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* Markdown content ------------------------------------------------------ */
@@ -451,8 +445,9 @@ a:hover {
   margin-left: 0.55rem;
   padding: 0.08rem 0.55rem;
   border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, var(--line));
   border-radius: 999px;
-  color: var(--ink-faint);
+  color: var(--brand);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
@@ -464,8 +459,8 @@ a:hover {
 }
 
 .entry h3 a.meta:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--brand);
+  border-color: var(--brand);
   text-decoration: none;
 }
 
