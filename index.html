@@ -62,7 +62,6 @@
       <a class="brand" href="#top">Liong.Work</a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a class="nav-external" href="https://github.com/PENGUINLIONG" rel="me">GitHub<span aria-hidden="true">&nbsp;&#8599;</span></a>
@@ -73,47 +72,51 @@
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
-    <section class="hero">
-      <p class="eyebrow">PENGUINLIONG</p>
-      <h1>Rendong Liang</h1>
-      <p class="tagline">Everything just doesn&rsquo;t work.</p>
-      <p class="hero-meta">
-        Senior AI Research Engineer at <a href="https://www.meshy.ai">Meshy AI</a>
-        <span class="dot" aria-hidden="true">&middot;</span> Vulkan &amp; Rust enthusiast
-      </p>
-      <ul class="hero-links">
-        <li><a href="https://github.com/PENGUINLIONG" rel="me">GitHub</a></li>
-        <li><a href="mailto:penguinliong@gmail.com">Email</a></li>
-      </ul>
-    </section>
+    <div class="layout">
+      <aside class="sidebar" aria-labelledby="sidebar-title">
+        <p class="eyebrow">PENGUINLIONG</p>
+        <h1 id="sidebar-title">Rendong Liang</h1>
+        <p class="tagline">Everything just doesn&rsquo;t work.</p>
+        <p class="sidebar-meta">
+          Senior AI Research Engineer at <a href="https://www.meshy.ai">Meshy AI</a><br>
+          Vulkan &amp; Rust enthusiast
+        </p>
+        <ul class="sidebar-links">
+          <li><a href="https://github.com/PENGUINLIONG" rel="me">GitHub</a></li>
+          <li><a href="mailto:penguinliong@gmail.com">Email</a></li>
+        </ul>
 
-    <noscript>
-      <p class="notice">
-        This page renders its content from Markdown with JavaScript. Please enable
-        JavaScript to read the about, projects and publications sections.
-      </p>
-    </noscript>
+        <section id="about" class="sidebar-section" aria-labelledby="about-title">
+          <h2 id="about-title" class="section-title">About</h2>
+          <div class="markdown" data-md="content/about.md">
+            <p class="placeholder">Loading&hellip;</p>
+          </div>
+        </section>
+      </aside>
 
-    <section id="about" class="section" aria-labelledby="about-title">
-      <h2 id="about-title" class="section-title">About</h2>
-      <div class="markdown" data-md="content/about.md">
-        <p class="placeholder">Loading&hellip;</p>
+      <div class="content">
+        <noscript>
+          <p class="notice">
+            This page renders its content from Markdown with JavaScript. Please enable
+            JavaScript to read the about, projects and publications sections.
+          </p>
+        </noscript>
+
+        <section id="projects" class="section" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="section-title">Projects</h2>
+          <div class="markdown" data-md="content/projects.md">
+            <p class="placeholder">Loading&hellip;</p>
+          </div>
+        </section>
+
+        <section id="publications" class="section" aria-labelledby="publications-title">
+          <h2 id="publications-title" class="section-title">Publications</h2>
+          <div class="markdown" data-md="content/publications.md">
+            <p class="placeholder">Loading&hellip;</p>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="section-title">Projects</h2>
-      <div class="markdown" data-md="content/projects.md">
-        <p class="placeholder">Loading&hellip;</p>
-      </div>
-    </section>
-
-    <section id="publications" class="section" aria-labelledby="publications-title">
-      <h2 id="publications-title" class="section-title">Publications</h2>
-      <div class="markdown" data-md="content/publications.md">
-        <p class="placeholder">Loading&hellip;</p>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">

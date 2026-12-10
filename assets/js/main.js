@@ -135,7 +135,7 @@
     navLinks[link.getAttribute('href').slice(1)] = link;
   });
 
-  var sections = ['about', 'projects', 'publications']
+  var sections = Object.keys(navLinks)
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
