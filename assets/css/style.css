@@ -485,6 +485,44 @@ a:hover {
   margin-bottom: 0;
 }
 
+/* Publication teaser thumbnails ----------------------------------------- */
+
+.entry.has-teaser {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  column-gap: 1.35rem;
+  align-items: start;
+}
+
+.entry.has-teaser > .teaser {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin: 0;
+}
+
+.entry.has-teaser > *:not(.teaser) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.entry.has-teaser .teaser a {
+  display: block;
+}
+
+.entry.has-teaser .teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  transition: border-color 0.2s var(--ease);
+}
+
+.entry.has-teaser .teaser a:hover img {
+  border-color: var(--accent);
+}
+
 /* Status / error messages ---------------------------------------------- */
 
 .placeholder,
@@ -592,6 +630,21 @@ a:hover {
 
   .theme-toggle {
     margin-left: auto;
+  }
+
+  .entry.has-teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry.has-teaser > .teaser {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0 0 0.9rem;
+    max-width: 16rem;
+  }
+
+  .entry.has-teaser > *:not(.teaser) {
+    grid-column: 1;
   }
 }
 

@@ -30,6 +30,9 @@ CNAME                   custom domain (liong.work)
   the right, and `<span class="me">…</span>` highlights an author name.
 - To add a section, add a `<section>` with a `data-md="content/xxx.md"` container
   in `index.html`, plus the Markdown file itself.
+- A publication can carry a teaser thumbnail: put
+  `<p class="teaser"><a href="…"><img src="assets/teasers/….webp" alt="…"></a></p>`
+  directly under its `###` heading; the entry then lays itself out as a two-column card.
 
 ## Local preview
 
