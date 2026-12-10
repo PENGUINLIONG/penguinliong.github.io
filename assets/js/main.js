@@ -73,6 +73,10 @@
         entry.appendChild(child);
       }
     });
+
+    container.querySelectorAll('.entry').forEach(function (article) {
+      if (article.querySelector('.teaser')) article.classList.add('has-teaser');
+    });
   }
 
   /** Open links inside rendered Markdown in a new tab. */
